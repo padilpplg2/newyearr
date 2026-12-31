@@ -1,0 +1,670 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff1f4">
+<title>For Lala ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg,#fff1f2,#fce7f3,#fff7ed);
+  font-family: 'Poppins',sans-serif;
+  color: #754b5c;
+  overflow-x: hidden;
+}
+
+button { font-family: inherit; }
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 15px;
+}
+
+.opening {
+  text-align: center;
+  max-width: 420px;
+  width: 100%;
+}
+
+.small-text {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: #bd8299;
+  margin-bottom: 20px;
+}
+
+.envelope {
+  width: 260px;
+  height: 175px;
+  margin: 35px auto;
+  position: relative;
+  cursor: pointer;
+  background: #e9a9bc;
+  border-radius: 8px;
+  box-shadow: 0 15px 35px #b77b9340;
+  transition: transform .3s;
+}
+
+.envelope:hover {
+  transform: translateY(-6px);
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #f5c4d1;
+  clip-path: polygon(0 0,50% 55%,100% 0);
+  z-index: 3;
+  transform-origin: top;
+  transition: transform .7s;
+}
+
+.envelope::after {
+  content: "♥";
+  position: absolute;
+  top: 65px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 36px;
+  color: white;
+  z-index: 4;
+  transition: .4s;
+}
+
+.envelope.open::before {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+.envelope.open::after {
+  opacity: 0;
+}
+
+.letter {
+  position: absolute;
+  background: #fffaf7;
+  width: 85%;
+  height: 90%;
+  top: 5%;
+  left: 7.5%;
+  border-radius: 5px;
+  transition: .7s;
+  z-index: 1;
+  padding-top: 20px;
+  font-family: 'Playfair Display',serif;
+  font-style: italic;
+  font-size: 17px;
+}
+
+.envelope.open .letter {
+  transform: translateY(-105px);
+}
+
+.open-btn {
+  border: none;
+  background: #d88da8;
+  color: white;
+  padding: 13px 28px;
+  border-radius: 30px;
+  cursor: pointer;
+  margin-top: 15px;
+  box-shadow: 0 6px 20px #d88da855;
+  transition: .3s;
+}
+
+.open-btn:hover {
+  background: #c87594;
+  transform: scale(1.05);
+}
+
+.hint {
+  font-size: 12px;
+  color: #ad8091;
+  margin-top: 15px;
+}
+
+#surprise {
+  display: none;
+  width: 100%;
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+  animation: fadeIn 1.2s ease;
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes fadeIn {
+  from {opacity:0;transform:translateY(20px);}
+  to {opacity:1;transform:translateY(0);}
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: #bd8299;
+  margin-bottom: 15px;
+}
+
+h1 {
+  font-family: 'Playfair Display',serif;
+  font-size: clamp(38px,8vw,75px);
+  color: #bd718e;
+  line-height: 1.2;
+}
+
+.year {
+  font-family: 'Playfair Display',serif;
+  font-size: clamp(65px,12vw,110px);
+  color: #d88da8;
+  text-shadow: 3px 5px 15px #e9a9bc55;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #a7798b;
+  margin: 15px 0 25px;
+}
+
+.heart {
+  color: #e58ca8;
+  animation: heartbeat 1.5s infinite;
+  display: inline-block;
+}
+
+@keyframes heartbeat {
+  0%,100% {transform:scale(1);}
+  50% {transform:scale(1.25);}
+}
+
+.section-title {
+  font-family: 'Playfair Display',serif;
+  font-size: 30px;
+  margin: 50px 0 10px;
+  color: #bd718e;
+}
+
+.section-sub {
+  font-size: 12px;
+  color: #a7798b;
+  margin-bottom: 25px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+  gap: 18px;
+  margin: 25px 0 45px;
+}
+
+.polaroid {
+  background: white;
+  padding: 10px 10px 20px;
+  box-shadow: 0 8px 25px #a7798b25;
+  transform: rotate(var(--rotate));
+  transition: .3s;
+  border-radius: 3px;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) translateY(-8px);
+}
+
+.polaroid img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  background: #f5dce5;
+  display: block;
+}
+
+.polaroid p {
+  font-family: 'Playfair Display',serif;
+  font-style: italic;
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+.message-card {
+  background: #ffffffc9;
+  border: 1px solid #f5d8e2;
+  border-radius: 20px;
+  padding: 30px 22px;
+  max-width: 650px;
+  margin: 35px auto;
+  line-height: 2;
+  font-size: 14px;
+  box-shadow: 0 10px 30px #d88da815;
+}
+
+.message-card h2 {
+  font-family: 'Playfair Display',serif;
+  font-size: 28px;
+  margin-bottom: 18px;
+  color: #bd718e;
+}
+
+.message-card p {
+  margin-bottom: 13px;
+}
+
+.signature {
+  font-family: 'Playfair Display',serif;
+  font-style: italic;
+  font-size: 23px;
+  color: #bd718e;
+  margin-top: 20px;
+}
+
+.footer {
+  font-size: 12px;
+  color: #b68b9b;
+  margin: 40px 0 20px;
+}
+
+/* ANIMASI HATI */
+.floating {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10;
+  animation: floatUp 5s linear forwards;
+}
+
+@keyframes floatUp {
+  from {transform:translateY(0) rotate(0deg);opacity:1;}
+  to {transform:translateY(-110vh) rotate(360deg);opacity:0;}
+}
+
+/* KEMBANG API */
+#fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media(max-width:480px) {
+  .gallery {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+  }
+
+  .message-card {
+    padding: 25px 17px;
+  }
+
+  .section-title {
+    font-size: 26px;
+  }
+
+  .polaroid {
+    padding: 8px 8px 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- CANVAS KEMBANG API -->
+<canvas id="fireworks"></canvas>
+
+<!-- MUSIK ROMANTIS -->
+<audio id="romanticMusic" loop preload="auto">
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- HALAMAN AMPLOP -->
+<div class="page" id="opening">
+  <div class="opening">
+
+    <p class="small-text">A LITTLE SURPRISE FOR YOU</p>
+
+    <h2 style="font-family:'Playfair Display';font-size:32px;">
+      For My Favorite Person
+    </h2>
+
+    <div class="envelope" id="envelope" onclick="openLetter()">
+      <div class="letter">To my dearest Lala ♡</div>
+    </div>
+
+    <button class="open-btn" onclick="openLetter()">
+      Open Your Letter 💌
+    </button>
+
+    <p class="hint">
+      Ada sesuatu yang mau aku sampaikan...
+    </p>
+
+  </div>
+</div>
+
+<!-- HALAMAN KEJUTAN -->
+<div class="page" id="surprise">
+  <div style="width:100%;">
+
+    <p class="eyebrow">A NEW CHAPTER WITH YOU</p>
+
+    <h1>Happy New Year</h1>
+    <div class="year">2027</div>
+
+    <p class="subtitle">
+      Another year, another memories, still with you.
+      <span class="heart">♥</span>
+    </p>
+
+    <div style="font-size:30px;">
+      🎆 ✨ 🌷 ✨ 🎆
+    </div>
+
+    <h2 class="section-title">Our Little Memories</h2>
+
+    <p class="section-sub">
+      Lima foto, jutaan kenangan yang nggak akan tergantikan.
+    </p>
+
+    <!-- GALERI FOTO -->
+    <div class="gallery">
+
+      <div class="polaroid" style="--rotate:-3deg">
+        <img src="foto1.jpeg" alt="Our memory 1">
+        <p>My favorite person ♡</p>
+      </div>
+
+      <div class="polaroid" style="--rotate:3deg">
+        <img src="foto2.jpeg" alt="Our memory 2">
+        <p>Little happiness ♡</p>
+      </div>
+
+      <div class="polaroid" style="--rotate:-2deg">
+        <img src="foto3.jpeg" alt="Our memory 3">
+        <p>With you, always ♡</p>
+      </div>
+
+      <div class="polaroid" style="--rotate:2deg">
+        <img src="foto4.jpeg" alt="Our memory 4">
+        <p>My safe place ♡</p>
+      </div>
+
+      <div class="polaroid" style="--rotate:-3deg">
+        <img src="foto7.jpeg" alt="Our memory 5">
+        <p>Us, forever ♡</p>
+      </div>
+
+    </div>
+
+    <!-- SURAT CINTA -->
+    <div class="message-card">
+
+      <h2>Dear lala,</h2>
+
+      <p>Happy New Year, yaa! ❤️</p>
+
+      <p>
+        ga kerasa ya, kita udah sampai di tahun yang baru.
+        Aku cuma mau bilang kalau aku bersyukur banget
+        bisa ketemu kamu di hidup aku.
+      </p>
+
+      <p>
+        Terima kasih sudah menjadi bagian dari hari hariku,
+        dari cerita random yang ga penting,
+        obrolan kecil yang kadang gaada ujungnya,
+        sampai momen-momen sederhana yang ternyata
+        jadi kenangan paling berharga.
+      </p>
+
+      <p>
+        Di tahun 2027 ini, aku berharap kita bisa terus
+        tumbuh bersama, saling mengerti, saling mendukung,
+        dan tetap memilih satu sama lain meskipun
+        terkadang ada hari yang ga mudah.
+      </p>
+
+      <p>
+        Semoga semua impian kamu satu per satu tercapai,
+        semoga kamu selalu sehat dan bahagia,
+        dan semoga aku masih bisa menjadi salah satu
+        alasan kecil di balik senyum kamu.
+      </p>
+
+      <p>
+        Kalau tahun ini ada tantangan, kita hadapi bareng.
+        Kalau ada bahagia, kita rayakan bareng.
+        Kalau ada masalah... jangan lupa diskusi,
+        jangan malah adu gengsi ya, lala. HEHE 🤏
+      </p>
+
+      <p>
+        Aku ga bisa janji semuanya akan selalu sempurna,
+        tapi aku mau terus belajar menjadi seseorang
+        yang lebih baik buat kamu.
+      </p>
+
+      <p>
+        Thank you for being my favorite chapter.
+        Let's make more beautiful memories together.
+      </p>
+
+      <div class="signature">
+        With love, always. ❤️
+      </div>
+
+    </div>
+
+    <h2 class="section-title">One More Thing...</h2>
+
+    <p style="font-family:'Playfair Display';font-size:22px;line-height:1.8;">
+      No matter how many years pass,<br>
+      I hope it's still you and me.
+      <span class="heart">♥</span>
+    </p>
+
+    <div class="footer">
+      Made with love, especially for Lala ♡<br>
+      New Year 2027
+    </div>
+
+  </div>
+</div>
+
+<script>
+
+let opened = false;
+const music = document.getElementById("romanticMusic");
+
+// BUKA AMPLOP + PUTAR MUSIK
+function openLetter() {
+
+  if (opened) return;
+  opened = true;
+
+  document.getElementById("envelope").classList.add("open");
+
+  // Musik langsung diputar setelah amplop ditekan
+  music.volume = 0.5;
+
+  music.play().catch(error => {
+    console.log("Musik tidak dapat diputar:", error);
+  });
+
+  setTimeout(() => {
+
+    document.getElementById("opening").style.display = "none";
+    document.getElementById("surprise").style.display = "flex";
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+    startHearts();
+    startFireworks();
+
+  }, 1100);
+
+}
+
+// ANIMASI HATI MELAYANG
+function startHearts() {
+
+  const symbols = ["♥","♡","✨","🌸"];
+
+  setInterval(() => {
+
+    const el = document.createElement("div");
+
+    el.className = "floating";
+
+    el.innerHTML = symbols[
+      Math.floor(Math.random() * symbols.length)
+    ];
+
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.bottom = "-30px";
+    el.style.fontSize = (15 + Math.random() * 18) + "px";
+    el.style.color = "#d88da8";
+    el.style.animationDuration = (4 + Math.random() * 3) + "s";
+
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(), 7000);
+
+  }, 700);
+
+}
+
+// ANIMASI KEMBANG API
+function startFireworks() {
+
+  const canvas = document.getElementById("fireworks");
+  const ctx = canvas.getContext("2d");
+
+  let particles = [];
+  let lastLaunch = 0;
+
+  function resize() {
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  }
+
+  resize();
+
+  window.addEventListener("resize", resize);
+
+  const colors = [
+    "#ff8fab",
+    "#ffd166",
+    "#ffffff",
+    "#e8a0bf",
+    "#f7c8d8"
+  ];
+
+  function createFirework(x, y) {
+
+    const color = colors[
+      Math.floor(Math.random() * colors.length)
+    ];
+
+    for (let i = 0; i < 65; i++) {
+
+      const angle = Math.random() * Math.PI * 2;
+      const speed = Math.random() * 4 + 1;
+
+      particles.push({
+        x: x,
+        y: y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        alpha: 1,
+        color: color,
+        size: Math.random() * 2 + 1
+      });
+
+    }
+
+  }
+
+  function animate(time) {
+
+    ctx.clearRect(
+      0,
+      0,
+      window.innerWidth,
+      window.innerHeight
+    );
+
+    if (time - lastLaunch > 950) {
+
+      createFirework(
+        Math.random() * window.innerWidth,
+        Math.random() * window.innerHeight * 0.55
+      );
+
+      lastLaunch = time;
+
+    }
+
+    particles.forEach((p) => {
+
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.025;
+      p.alpha -= 0.009;
+
+      ctx.globalAlpha = Math.max(0, p.alpha);
+      ctx.fillStyle = p.color;
+
+      ctx.beginPath();
+
+      ctx.arc(
+        p.x,
+        p.y,
+        p.size,
+        0,
+        Math.PI * 2
+      );
+
+      ctx.fill();
+
+    });
+
+    particles = particles.filter(p => p.alpha > 0);
+
+    ctx.globalAlpha = 1;
+
+    requestAnimationFrame(animate);
+
+  }
+
+  requestAnimationFrame(animate);
+
+}
+
+</script>
+
+</body>
+</html>
